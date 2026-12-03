@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+
+.figma-custom-code-fragment {
+  display: contents;
+}
+
+.figma-bypass-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2147483647;
+  transform: translateY(-150%);
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  padding: 8px 12px;
+  font:
+    600 14px/1.2 system-ui,
+    sans-serif;
+  text-decoration: none;
+}
+
+.figma-bypass-link:focus {
+  transform: translateY(0);
+}
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button,
+  a {
+    touch-action: manipulation;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  a,
+  button {
+    outline-offset: 5px;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #70945a;
+  }
+  ::selection {
+    background: #d5e1c6;
+    color: #214e38;
+  }
+}
+.eyebrow {
+  color: #7b8a6d;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid #214e38;
+  color: #214e38;
+  border-radius: 11px 11px 11px 2px;
+  transform: rotate(-7deg);
+}
+.earth-scene {
+  perspective: 900px;
+}
+.float-card {
+  animation: float-soft 6s ease-in-out infinite;
+}
+.delay-float {
+  animation-delay: -3s;
+}
+.dimension-card {
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+.dimension-card:hover {
+  transform: perspective(900px) rotateX(3deg) translateY(-5px);
+  box-shadow: 0 15px 28px #214e380b;
+}
+.icon-3d {
+  transform: perspective(500px) rotateX(10deg) rotateY(-14deg) rotateZ(-7deg);
+  transition: transform 0.5s ease;
+}
+.dimension-card:hover .icon-3d {
+  transform: perspective(500px) rotateX(0deg) rotateY(8deg) rotateZ(2deg) translateY(-5px);
+}
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
