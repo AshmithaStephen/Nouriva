@@ -45,7 +45,6 @@ Nouriva aims to bring people, businesses, NGOs, and volunteers together to make 
 
 - Project Name: Nouriva
 - Category: Food Redistribution & Sustainability
-- Website: Figma Make
 - Repository: GitHub
 
 🌍 Our Vision
